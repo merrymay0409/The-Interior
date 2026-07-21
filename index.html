@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Describe the Interior — Prepositions of Place</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sea-deep:   #1c3a5e;
+    --sea-mid:    #2f7cb0;
+    --sea-light:  #8fd4e8;
+    --whitewash:  #f7f4ec;
+    --sun:        #e7a93c;
+    --terracotta: #c1663a;
+    --ink:        #16283b;
+    --good:       #3f9e6d;
+    --bad:        #c1543a;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Nunito Sans', sans-serif;
+    background:
+      radial-gradient(ellipse at 20% -10%, rgba(143,212,232,.35), transparent 55%),
+      linear-gradient(180deg, #eef6fa 0%, var(--whitewash) 40%);
+    color:var(--ink);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  h1,h2,h3{font-family:'Fraunces', serif; margin:0;}
+
+  /* ---------- Title & stats overlaid on the picture itself ---------- */
+  .stage-title{
+    position:absolute;
+    top:2.5%;
+    left:2.5%;
+    z-index:6;
+    max-width:58%;
+    background:rgba(255,255,255,.55);
+    backdrop-filter:blur(3px);
+    border-radius:12px;
+    padding:8px 14px;
+    box-shadow:0 6px 16px rgba(28,58,94,.15);
+  }
+  .stage-title .kicker{
+    font-size:.62rem;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+    color:var(--sea-mid);
+    font-weight:800;
+    display:block;
+  }
+  .stage-title h1{
+    font-size:clamp(.95rem, 1.9vw, 1.35rem);
+    font-weight:700;
+    color:var(--sea-deep);
+    margin-top:2px;
+    line-height:1.15;
+  }
+  .stage-title h1 em{
+    font-style:italic;
+    color:var(--sun);
+  }
+
+  .stage-stats{
+    position:absolute;
+    top:2.5%;
+    right:2.5%;
+    z-index:6;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    justify-content:flex-end;
+    max-width:56%;
+  }
+  .pill{
+    background:rgba(255,255,255,.82);
+    backdrop-filter:blur(3px);
+    border:1px solid rgba(28,58,94,.12);
+    border-radius:999px;
+    padding:12px 24px;
+    font-weight:700;
+    font-size:1.5rem;
+    color:var(--sea-deep);
+    box-shadow:0 4px 14px rgba(28,58,94,.15);
+    white-space:nowrap;
+  }
+  .pill span{color:var(--terracotta);}
+
+  /* ---------- Intro screen ---------- */
+  .intro{
+    max-width:1400px;
+    min-height:100vh;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1fr;
+    grid-template-rows:auto 1fr auto;
+    grid-template-areas:
+      "head"
+      "media"
+      "foot";
+  }
+  .intro-head{
+    grid-area:head;
+    text-align:center;
+    padding:18px 24px 6px;
+  }
+  .intro-foot{
+    grid-area:foot;
+    text-align:center;
+    padding:12px 24px 22px;
+  }
+  .intro-desc{
+    grid-area:desc;
+    display:none; /* shown only in landscape, where there's room for it */
+  }
+  .intro .kicker{
+    font-size:.75rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--sea-mid);
+    font-weight:800;
+  }
+  .intro h1{
+    font-size:clamp(1.7rem,4.4vw,2.8rem);
+    color:var(--sea-deep);
+    margin:8px 0 0;
+    line-height:1.1;
+  }
+  .intro h1 em{color:var(--sun); font-style:italic;}
+  .intro-desc p{
+    font-size:clamp(1.15rem, 3.2vh, 2.3rem);
+    line-height:1.35;
+    color:#3a4a5c;
+  }
+  .intro-media{
+    grid-area:media;
+    min-height:0;
+    overflow:hidden;
+    padding:10px 20px;
+  }
+  .intro-media img{
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:cover;
+    border-radius:16px;
+    box-shadow:0 18px 40px rgba(28,58,94,.2);
+    border:4px solid #fff;
+  }
+  .btn-start{
+    font-family:'Fraunces', serif;
+    font-size:1.1rem;
+    font-weight:700;
+    color:#fff;
+    background:linear-gradient(135deg, var(--sea-mid), var(--sea-deep));
+    border:none;
+    padding:15px 38px;
+    border-radius:999px;
+    cursor:pointer;
+    box-shadow:0 10px 24px rgba(28,58,94,.28);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-start:hover{ transform:translateY(-2px); box-shadow:0 14px 28px rgba(28,58,94,.34); }
+
+  /* Landscape orientation = image on the left half, text on the right half.
+     This covers wide desktop monitors AND a phone/tablet turned sideways —
+     both are "landscape" as far as CSS is concerned. */
+  @media (orientation:landscape){
+    .intro{
+      grid-template-columns:42% 58%;
+      grid-template-rows:auto minmax(0,1fr) auto;
+      grid-template-areas:
+        "media head"
+        "media desc"
+        "media foot";
+      align-items:stretch;
+    }
+    .intro-head, .intro-foot{
+      text-align:left;
+      padding-left:5%;
+      padding-right:6%;
+    }
+    .intro-desc{
+      display:block;
+      padding:6px 6% 6px 5%;
+      overflow-y:auto;
+      min-height:0;
+    }
+    .intro-media{ padding:24px 0 24px 24px; }
+  }
+
+  /* Small-height landscape phones: tighten things up a bit */
+  @media (orientation:landscape) and (max-height:480px){
+    .intro-head h1{ font-size:1.4rem; }
+    .intro-desc p{ font-size:.92rem; line-height:1.4; }
+    .btn-start{ padding:10px 26px; font-size:.95rem; }
+  }
+
+  /* ---------- Rotate-to-landscape hint (shown only during gameplay) ---------- */
+  .rotate-hint{
+    display:none;
+    position:fixed;
+    top:14px; right:14px;
+    align-items:center;
+    gap:7px;
+    background:rgba(28,58,94,.85);
+    color:#fff;
+    font-size:.78rem;
+    font-weight:700;
+    padding:9px 14px;
+    border-radius:999px;
+    box-shadow:0 8px 20px rgba(0,0,0,.25);
+    z-index:60;
+    pointer-events:none;
+  }
+  @media (orientation:portrait){
+    .rotate-hint{ display:flex; }
+  }
+
+  /* ---------- Game stage ---------- */
+  .stage-wrap{
+    width:100%;
+    max-width:1400px;
+    padding:16px 20px 40px;
+  }
+  .stage{
+    position:relative;
+    width:100%;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 20px 50px rgba(28,58,94,.22);
+    line-height:0;
+  }
+  .stage img{
+    width:100%;
+    display:block;
+  }
+
+  .hotspot{
+    position:absolute;
+    cursor:pointer;
+    padding:0;
+    border:2px solid rgba(255,255,255,0);
+    background:rgba(255,255,255,0);
+    transition:background .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+  }
+  .hotspot:hover, .hotspot:focus-visible{
+    background:rgba(255, 214, 120, .18);
+    border-color:rgba(255, 214, 120, .95);
+    box-shadow:0 0 0 5px rgba(255,214,120,.2), 0 0 22px 4px rgba(255,214,120,.55);
+  }
+  .hotspot:active{ transform:scale(.96); }
+
+  .hotspot.done{
+    border-color:rgba(63,158,109,.9);
+    background:rgba(63,158,109,.12);
+  }
+  .hotspot.done:hover{
+    box-shadow:0 0 0 5px rgba(63,158,109,.2), 0 0 22px 4px rgba(63,158,109,.5);
+  }
+  .hotspot .badge{
+    position:absolute;
+    top:-8px; right:-8px;
+    width:20px; height:20px;
+    background:var(--good);
+    border-radius:50%;
+    color:#fff;
+    font-size:12px;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    font-weight:800;
+    box-shadow:0 2px 5px rgba(0,0,0,.25);
+  }
+  .hotspot.done .badge{ display:flex; }
+
+  /* shape variants */
+  .shape-ellipse{ border-radius:50%; }
+  .shape-pill{ border-radius:999px; }
+  .shape-rect{ border-radius:14px; }
+  .shape-square{ border-radius:18%; }
+  .shape-blob{ border-radius:60% 40% 55% 45% / 45% 55% 40% 60%; }
+  .shape-bag{ clip-path: polygon(0% 0%, 100% 0%, 85% 100%, 15% 100%); }
+  .shape-triangle{ clip-path: polygon(50% 0%, 100% 100%, 0% 100%); }
+  .shape-vase{ clip-path: polygon(35% 0%, 65% 0%, 85% 15%, 76% 52%, 88% 80%, 60% 100%, 40% 100%, 12% 80%, 24% 52%, 15% 15%); }
+
+  .wordbank{
+    position:absolute;
+    left:2.5%;
+    bottom:3%;
+    width:min(380px, 44%);
+    max-height:55vh;
+    overflow-y:auto;
+    background:rgba(174,220,236,.24);
+    backdrop-filter:blur(2px);
+    border:1px solid rgba(255,255,255,.4);
+    border-radius:14px;
+    padding:32px 16px;
+    box-shadow:0 10px 26px rgba(28,58,94,.16);
+    z-index:5;
+  }
+  .wordbank-title{
+    font-size:1.15rem;
+    line-height:1.3;
+    color:var(--sea-deep);
+    font-weight:800;
+    margin-bottom:16px;
+    text-shadow:0 1px 3px rgba(255,255,255,.85);
+  }
+  .wordbank-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:13px 12px;
+  }
+  .wordbank-chip{
+    background:none;
+    border:none;
+    color:var(--sea-deep);
+    font-weight:500;
+    font-size:1.15rem;
+    line-height:1.3;
+    padding:0;
+    text-shadow:0 1px 3px rgba(255,255,255,.85);
+  }
+  @media (max-width:640px){
+    .wordbank{ width:74%; max-height:38vh; padding:22px 13px; }
+    .wordbank-title{ font-size:1rem; margin-bottom:10px; }
+    .wordbank-chip{ font-size:1rem; }
+    .wordbank-list{ gap:8px 8px; }
+  }
+
+  .stage-hint{
+    text-align:center;
+    color:#5c6d80;
+    font-size:.88rem;
+    margin-top:10px;
+    font-style:italic;
+  }
+
+  /* ---------- Answer panel (sits under the picture) ---------- */
+  .answer-panel{
+    max-height:0;
+    opacity:0;
+    overflow:hidden;
+    margin-top:0;
+    background:var(--whitewash);
+    border-radius:16px;
+    border:1px solid rgba(28,58,94,.1);
+    box-shadow:0 12px 30px rgba(28,58,94,.12);
+    position:relative;
+    transition:max-height .38s ease, opacity .3s ease, margin-top .38s ease;
+  }
+  .answer-panel.open{
+    max-height:clamp(230px, 30vh, 430px);
+    opacity:1;
+    margin-top:16px;
+    overflow-y:auto;
+    padding:20px 24px 18px;
+  }
+  .panel-close{
+    position:absolute;
+    top:10px; right:12px;
+    background:none;
+    border:none;
+    font-size:1.4rem;
+    color:var(--sea-deep);
+    cursor:pointer;
+    line-height:1;
+    opacity:.6;
+    z-index:2;
+  }
+  .panel-close:hover{ opacity:1; }
+
+  .panel-title{
+    font-size:.72rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--sea-mid);
+    font-weight:800;
+    margin-bottom:4px;
+  }
+  .answer-panel h2{
+    font-size:1.35rem;
+    color:var(--sea-deep);
+    margin-bottom:14px;
+    text-transform:capitalize;
+  }
+
+  .sentence-card{
+    background:#fff;
+    border-radius:12px;
+    padding:14px 16px;
+    margin-bottom:12px;
+    border:1px solid rgba(28,58,94,.08);
+  }
+  .sentence-card:last-child{ margin-bottom:0; }
+
+  .sentence-text{
+    font-size:1.02rem;
+    line-height:1.5;
+    margin-bottom:10px;
+    color:var(--ink);
+  }
+  .gap-input{
+    font-family:'Nunito Sans', sans-serif;
+    font-size:1rem;
+    font-weight:700;
+    color:var(--sea-deep);
+    border:none;
+    border-bottom:2px dashed var(--sea-mid);
+    background:rgba(143,212,232,.16);
+    padding:2px 8px;
+    width:150px;
+    text-align:center;
+    border-radius:4px 4px 0 0;
+    outline:none;
+  }
+  .gap-input:focus{ background:rgba(143,212,232,.32); }
+  .gap-input:disabled{ opacity:.9; }
+  .gap-input.correct{ border-bottom-color:var(--good); color:var(--good); background:rgba(63,158,109,.1); }
+  .gap-input.wrong{ border-bottom-color:var(--bad); color:var(--bad); background:rgba(193,84,58,.08); text-decoration:line-through; }
+
+  .row-actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .btn-check{
+    font-family:'Nunito Sans', sans-serif;
+    font-weight:800;
+    font-size:.85rem;
+    letter-spacing:.02em;
+    color:#fff;
+    background:var(--sea-deep);
+    border:none;
+    padding:8px 18px;
+    border-radius:999px;
+    cursor:pointer;
+  }
+  .btn-check:disabled{
+    background:#c7cdd4;
+    cursor:default;
+  }
+  .btn-check:hover:not(:disabled){ background:var(--sea-mid); }
+
+  .feedback{
+    font-size:.9rem;
+    font-weight:700;
+  }
+  .feedback.good{ color:var(--good); }
+  .feedback.bad{ color:var(--bad); }
+
+  /* ---------- End screen (kept as a centered dialog — game is over) ---------- */
+  .overlay{
+    position:fixed; inset:0;
+    background:rgba(16,28,43,.55);
+    backdrop-filter:blur(2px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+    z-index:50;
+  }
+  .overlay.open{ display:flex; }
+  .endscreen .popup{
+    background:var(--whitewash);
+    border-radius:18px;
+    max-width:460px;
+    width:100%;
+    padding:30px 26px 26px;
+    box-shadow:0 30px 70px rgba(0,0,0,.35);
+    text-align:center;
+  }
+  .end-score{
+    font-family:'Fraunces', serif;
+    font-size:3rem;
+    color:var(--sun);
+    margin:12px 0 6px;
+  }
+  .end-note{
+    color:#3a4a5c;
+    margin-bottom:22px;
+    line-height:1.5;
+  }
+
+  @media (max-width:640px){
+    .stage-title{ padding:6px 10px; max-width:62%; }
+    .stage-title h1{ font-size:.85rem; }
+    .stage-title .kicker{ font-size:.55rem; }
+    .stage-stats{ max-width:50%; }
+    .pill{ font-size:.68rem; padding:5px 10px; }
+    .gap-input{ width:120px; }
+    .answer-panel.open{ max-height:clamp(260px, 42vh, 480px); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== INTRO ===================== -->
+<div class="intro" id="intro">
+  <div class="intro-head">
+    <div class="kicker">Prepositions of Place</div>
+    <h1>Describe the <em>Interior</em></h1>
+  </div>
+
+  <div class="intro-media">
+    <img src="front.jpg" alt="Terrace with lemon trees and sea view">
+  </div>
+
+  <div class="intro-desc">
+    <p>
+      This looks like an ordinary photograph — until you start exploring it.
+      Move your cursor over the room to reveal <strong>17 hidden objects</strong>.
+      Click on a glowing object, then fill in the gap to say exactly where it is.
+      Find and describe every object to finish the game.
+    </p>
+  </div>
+
+  <div class="intro-foot">
+    <button class="btn-start" id="startBtn">Start exploring →</button>
+  </div>
+</div>
+
+<!-- ===================== GAME ===================== -->
+<div id="game" style="display:none; width:100%;">
+  <div class="rotate-hint">⤡ Turn your phone sideways for a better view</div>
+
+  <div class="stage-wrap">
+    <div class="stage" id="stage">
+      <img src="room.jpg" alt="Living room with sea view" id="roomImg">
+      <div class="stage-title">
+        <span class="kicker">Prepositions of Place</span>
+        <h1>Describe the <em>Interior</em></h1>
+      </div>
+      <div class="stage-stats">
+        <div class="pill">Objects: <span id="objCount">0</span>/17</div>
+        <div class="pill">Score: <span id="scoreCount">0</span>/18</div>
+      </div>
+      <div class="wordbank">
+        <div class="wordbank-title">You may use some of them (not all of them) — choose attentively.</div>
+        <div class="wordbank-list" id="wordbankList"></div>
+      </div>
+      <!-- hotspots injected by JS -->
+    </div>
+    <div class="stage-hint">Hover or tap the glowing spots to find each object.</div>
+
+
+    <div class="answer-panel" id="answerPanel">
+      <button class="panel-close" id="panelClose">&times;</button>
+      <div class="panel-title">You found the</div>
+      <h2 id="panelTitle"></h2>
+      <div id="panelBody"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== END SCREEN ===================== -->
+<div class="overlay endscreen" id="endOverlay">
+  <div class="popup">
+    <div class="panel-title" style="position:static;">All objects found</div>
+    <h2>Well done!</h2>
+    <div class="end-score" id="finalScore">0/18</div>
+    <div class="end-note" id="endNote">You described every corner of the room correctly&nbsp;— that's how a native speaker sets the scene.</div>
+    <button class="btn-start" id="restartBtn">Play again</button>
+  </div>
+</div>
+
+<script>
+/* ---------------- DATA ---------------- */
+const SENTENCES = [
+  { text:"The yacht is ___ the window.", answers:["outside"] },
+  { text:"The bag is ___ the wall.", answers:["against","near","beside","next to"] },
+  { text:"The frame is ___ the mirror.", answers:["around"] },
+  { text:"The mirror is ___ the sofa.", answers:["above","over"] },
+  { text:"The carpet is ___ the coffee table.", answers:["under","underneath"] },
+  { text:"The shell is ___ the coffee table.", answers:["on"] },
+  { text:"The candle is ___ the bowl and the shell.", answers:["between"] },
+  { text:"The lemons are ___ the bowl.", answers:["inside","in"] },
+  { text:"The floor lamp is ___ the sofa.", answers:["next to","behind","near","beside"] },
+  { text:"The white cushion is on the ___.", answers:["left"] },
+  { text:"The blue cushion is on the ___.", answers:["right"] },
+  { text:"The cushion with the sun is ___ the sofa.", answers:["in the middle of"] },
+  { text:"The coral is ___ the bookcase.", answers:["at the top of"] },
+  { text:"The amphora is ___ the bookcase.", answers:["at the bottom of"] },
+  { text:"The bookcase is ___ the olive tree.", answers:["behind"] },
+  { text:"The coffee table is ___ the sofa.", answers:["in front of"] },
+  { text:"The olive tree is ___ the sofa.", answers:["near","next to","beside"] },
+  { text:"The coffee table is ___ of the room.", answers:["in the center","in the centre"] }
+];
+
+/* Static reference list shown above the picture — deliberately NOT in the
+   same order as the sentences, and it never changes as the game is played. */
+const WORD_BANK = [
+  "around", "on the right", "underneath", "in", "at the bottom of", "outside",
+  "next to", "at the top of", "behind", "between", "in the center", "against",
+  "above", "on the left", "near", "inside", "over", "under", "in the middle of",
+  "on", "in front of", "behind"
+];
+
+/* x / y = center position as % of the image's own width/height.
+   w / h  = hotspot size (vw units, so it scales with the picture).
+   shape  = which CSS clip / border-radius class to use.
+   rot    = optional rotation in degrees to match the object's angle. */
+const OBJECTS = [
+  { id:"yacht",        label:"yacht",                x:8,  y:42, w:9,   h:10,  shape:"shape-triangle",rot:-6, z:1, s:[0] },
+  { id:"bag",          label:"bag",                  x:36, y:75, w:5.5, h:6.5, shape:"shape-bag",     rot:0,  z:1, s:[1] },
+  { id:"frame",        label:"frame",                x:76, y:29, w:9,   h:9,   shape:"shape-ellipse", rot:0,  z:1, s:[2] },
+  { id:"mirror",       label:"mirror",               x:76, y:29, w:6,   h:6,   shape:"shape-ellipse", rot:0,  z:2, s:[3] },
+  { id:"carpet",       label:"carpet",               x:45, y:93, w:38,  h:7,   shape:"shape-rect",    rot:0,  z:1, s:[4] },
+  { id:"shell",        label:"shell",                x:73, y:87, w:4.4, h:2.8, shape:"shape-ellipse", rot:-10,z:2, s:[5] },
+  { id:"candle",       label:"candle",               x:65, y:82, w:2.4, h:4.6, shape:"shape-pill",    rot:0,  z:2, s:[6] },
+  { id:"lemons",       label:"lemons",               x:55, y:78, w:7.5, h:4.2, shape:"shape-ellipse", rot:0,  z:2, s:[7] },
+  { id:"floorlamp",    label:"floor lamp",           x:97, y:55, w:2.2, h:22,  shape:"shape-pill",    rot:0,  z:1, s:[8] },
+  { id:"whitecushion", label:"white cushion",        x:62, y:58, w:6.5, h:6.5, shape:"shape-square",  rot:-6, z:1, s:[9] },
+  { id:"bluecushion",  label:"blue cushion",         x:90, y:63, w:6.5, h:6.5, shape:"shape-square",  rot:6,  z:1, s:[10] },
+  { id:"suncushion",   label:"cushion with the sun", x:74, y:64, w:7,   h:7,   shape:"shape-square",  rot:0,  z:1, s:[11] },
+  { id:"coral",        label:"coral",                x:61, y:23, w:3.8, h:3,   shape:"shape-blob",    rot:0,  z:2, s:[12] },
+  { id:"amphora",      label:"amphora",              x:65, y:43, w:4,   h:4,   shape:"shape-ellipse", rot:0,  z:2, s:[13] },
+  { id:"bookcase",     label:"bookcase",             x:59, y:32, w:12,  h:17,  shape:"shape-rect",    rot:0,  z:1, s:[14] },
+  { id:"coffeetable",  label:"coffee table",         x:58, y:89, w:21,  h:6.5, shape:"shape-rect",    rot:0,  z:2, s:[15,17] },
+  { id:"olivetree",    label:"olive tree",           x:52, y:44, w:10,  h:24,  shape:"shape-ellipse", rot:0,  z:1, s:[16] }
+];
+
+/* ---------------- STATE ---------------- */
+const sentenceState = SENTENCES.map(()=>({ locked:false, correct:false }));
+let score = 0;
+let objectsDone = 0;
+const TOTAL_OBJECTS = OBJECTS.length;
+const TOTAL_SENTENCES = SENTENCES.length;
+let activeObjId = null;
+
+/* ---------------- DOM refs ---------------- */
+const stage = document.getElementById('stage');
+const answerPanel = document.getElementById('answerPanel');
+const panelTitle = document.getElementById('panelTitle');
+const panelBody = document.getElementById('panelBody');
+const objCountEl = document.getElementById('objCount');
+const scoreCountEl = document.getElementById('scoreCount');
+const endOverlay = document.getElementById('endOverlay');
+const finalScoreEl = document.getElementById('finalScore');
+const endNoteEl = document.getElementById('endNote');
+
+/* ---------------- Word bank (static, always visible) ---------------- */
+const wordbankList = document.getElementById('wordbankList');
+WORD_BANK.forEach(word=>{
+  const chip = document.createElement('span');
+  chip.className = 'wordbank-chip';
+  chip.textContent = word;
+  wordbankList.appendChild(chip);
+});
+
+/* ---------------- Build hotspots ---------------- */
+OBJECTS.forEach(obj=>{
+  const btn = document.createElement('button');
+  btn.className = 'hotspot ' + obj.shape;
+  btn.style.left = obj.x + '%';
+  btn.style.top = obj.y + '%';
+  btn.style.width = `clamp(32px, ${obj.w}vw, 500px)`;
+  btn.style.height = `clamp(32px, ${obj.h}vw, 500px)`;
+  btn.style.zIndex = obj.z || 1;
+  const rot = obj.rot || 0;
+  btn.style.transform = `translate(-50%,-50%) rotate(${rot}deg)`;
+  btn.setAttribute('aria-label', 'Find the ' + obj.label);
+  btn.innerHTML = '<span class="badge">✓</span>';
+  btn.dataset.id = obj.id;
+  btn.addEventListener('click', ()=> openPanel(obj));
+  stage.appendChild(btn);
+});
+
+function isObjectDone(obj){
+  return obj.s.every(i => sentenceState[i].locked);
+}
+function refreshHotspotVisuals(){
+  document.querySelectorAll('.hotspot').forEach(el=>{
+    const obj = OBJECTS.find(o=>o.id===el.dataset.id);
+    el.classList.toggle('done', isObjectDone(obj));
+  });
+}
+
+/* ---------------- Answer panel ---------------- */
+function openPanel(obj){
+  activeObjId = obj.id;
+  panelTitle.textContent = obj.label;
+  panelBody.innerHTML = '';
+
+  obj.s.forEach(idx=>{
+    const sent = SENTENCES[idx];
+    const state = sentenceState[idx];
+    const card = document.createElement('div');
+    card.className = 'sentence-card';
+
+    const [before, after] = sent.text.split('___');
+    const textWrap = document.createElement('div');
+    textWrap.className = 'sentence-text';
+
+    const inputId = 'gap-' + idx;
+    textWrap.innerHTML = before +
+      `<input type="text" class="gap-input" id="${inputId}" autocomplete="off" placeholder="…">` +
+      after;
+    card.appendChild(textWrap);
+
+    const actions = document.createElement('div');
+    actions.className = 'row-actions';
+    const checkBtn = document.createElement('button');
+    checkBtn.className = 'btn-check';
+    checkBtn.textContent = 'Check';
+    const feedback = document.createElement('span');
+    feedback.className = 'feedback';
+    actions.appendChild(checkBtn);
+    actions.appendChild(feedback);
+    card.appendChild(actions);
+
+    panelBody.appendChild(card);
+
+    const input = card.querySelector('#' + inputId);
+
+    function applyLockedVisual(){
+      input.disabled = true;
+      checkBtn.disabled = true;
+      if(state.correct){
+        input.classList.add('correct');
+        feedback.textContent = "That's correct!";
+        feedback.className = 'feedback good';
+      } else {
+        input.classList.add('wrong');
+        feedback.textContent = 'Correct answer: ' + sent.answers.join(' / ');
+        feedback.className = 'feedback bad';
+      }
+    }
+
+    if(state.locked){
+      applyLockedVisual();
+    } else {
+      const doCheck = ()=>{
+        if(state.locked) return;
+        const val = input.value.trim().toLowerCase().replace(/\s+/g,' ');
+        const ok = sent.answers.some(a => a.toLowerCase() === val);
+        state.locked = true;
+        state.correct = ok;
+        if(ok) score++;
+        scoreCountEl.textContent = score;
+        applyLockedVisual();
+        checkObjectCompletion(obj);
+      };
+      checkBtn.addEventListener('click', doCheck);
+      input.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); doCheck(); } });
+    }
+  });
+
+  answerPanel.classList.add('open');
+  requestAnimationFrame(()=>{
+    answerPanel.scrollIntoView({behavior:'smooth', block:'nearest'});
+  });
+  const firstOpenInput = panelBody.querySelector('.gap-input:not(:disabled)');
+  if(firstOpenInput) setTimeout(()=>firstOpenInput.focus(), 300);
+}
+
+function closePanel(){
+  answerPanel.classList.remove('open');
+  activeObjId = null;
+}
+
+function checkObjectCompletion(obj){
+  if(!isObjectDone(obj)) return;
+
+  refreshHotspotVisuals();
+  objectsDone = OBJECTS.filter(isObjectDone).length;
+  objCountEl.textContent = objectsDone;
+
+  const allCorrect = obj.s.every(i => sentenceState[i].correct);
+  const gameFinished = objectsDone === TOTAL_OBJECTS;
+
+  if(allCorrect){
+    /* auto-dismiss shortly after a fully-correct object, then show the
+       end screen if that was the last one */
+    setTimeout(()=>{
+      if(activeObjId === obj.id) closePanel();
+      if(gameFinished) showEndScreen();
+    }, 550);
+  } else if(gameFinished){
+    /* last object done but with a wrong answer in it: let the learner
+       close the panel manually, then show the end screen */
+    const onClose = ()=>{
+      showEndScreen();
+      document.getElementById('panelClose').removeEventListener('click', onClose);
+    };
+    document.getElementById('panelClose').addEventListener('click', onClose);
+  }
+}
+
+function showEndScreen(){
+  finalScoreEl.textContent = score + '/' + TOTAL_SENTENCES;
+  const pct = score / TOTAL_SENTENCES;
+  let note;
+  if(pct === 1){
+    note = "You described every corner of the room correctly — that's how a native speaker sets the scene.";
+  } else if(pct >= 0.75){
+    note = "So close! You described almost every object correctly. A little more practice with prepositions of place and you'll get a perfect score.";
+  } else if(pct >= 0.5){
+    note = "A good attempt! You described about half the room correctly. Keep practicing prepositions of place and try again.";
+  } else {
+    note = "Keep practicing! Prepositions of place take a bit of time to master — have another go and see how much you improve.";
+  }
+  endNoteEl.textContent = note;
+  endOverlay.classList.add('open');
+}
+
+document.getElementById('panelClose').addEventListener('click', closePanel);
+
+/* ---------------- Intro / restart ---------------- */
+document.getElementById('startBtn').addEventListener('click', ()=>{
+  document.getElementById('intro').style.display = 'none';
+  document.getElementById('game').style.display = 'block';
+});
+
+document.getElementById('restartBtn').addEventListener('click', ()=> location.reload());
+</script>
+</body>
+</html>
