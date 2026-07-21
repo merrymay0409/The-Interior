@@ -251,7 +251,7 @@
     background:rgba(255,255,255,0);
     transition:background .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
   }
-  .hotspot:hover, .hotspot:focus-visible{
+  .hotspot:hover, .hotspot:focus-visible, .hotspot.touch-hover{
     background:rgba(255, 214, 120, .18);
     border-color:rgba(255, 214, 120, .95);
     box-shadow:0 0 0 5px rgba(255,214,120,.2), 0 0 22px 4px rgba(255,214,120,.55);
@@ -262,7 +262,7 @@
     border-color:rgba(63,158,109,.9);
     background:rgba(63,158,109,.12);
   }
-  .hotspot.done:hover{
+  .hotspot.done:hover, .hotspot.done.touch-hover{
     box-shadow:0 0 0 5px rgba(63,158,109,.2), 0 0 22px 4px rgba(63,158,109,.5);
   }
   .hotspot .badge{
@@ -304,7 +304,7 @@
     border-radius:14px;
     padding:32px 16px;
     box-shadow:0 10px 26px rgba(28,58,94,.16);
-    z-index:5;
+    z-index:0;
   }
   .wordbank-title{
     font-size:1.15rem;
@@ -684,6 +684,23 @@ function refreshHotspotVisuals(){
     el.classList.toggle('done', isObjectDone(obj));
   });
 }
+
+/* ---------------- Touch "scan to reveal" (mimics hover on touchscreens) ---------------- */
+let touchHoverEl = null;
+function setTouchHover(el){
+  if(touchHoverEl === el) return;
+  if(touchHoverEl) touchHoverEl.classList.remove('touch-hover');
+  touchHoverEl = el;
+  if(touchHoverEl) touchHoverEl.classList.add('touch-hover');
+}
+stage.addEventListener('touchmove', (e)=>{
+  const touch = e.touches[0];
+  if(!touch) return;
+  const el = document.elementFromPoint(touch.clientX, touch.clientY);
+  setTouchHover(el && el.classList.contains('hotspot') ? el : null);
+}, {passive:true});
+stage.addEventListener('touchend', ()=> setTouchHover(null));
+stage.addEventListener('touchcancel', ()=> setTouchHover(null));
 
 /* ---------------- Answer panel ---------------- */
 function openPanel(obj){
