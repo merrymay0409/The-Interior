@@ -490,6 +490,18 @@
     margin-bottom:22px;
     line-height:1.5;
   }
+  .reward-img{
+    display:none;
+    width:100%;
+    max-height:34vh;
+    object-fit:cover;
+    border-radius:12px;
+    margin:6px 0 14px;
+    box-shadow:0 10px 24px rgba(28,58,94,.22);
+  }
+  .endscreen .popup.perfect{ max-width:560px; }
+  .endscreen .popup.perfect .reward-img{ display:block; }
+  .endscreen .popup{ max-height:92vh; overflow-y:auto; }
 
   @media (max-width:640px){
     .stage-title{ padding:6px 10px; max-width:62%; }
@@ -564,10 +576,11 @@
 
 <!-- ===================== END SCREEN ===================== -->
 <div class="overlay endscreen" id="endOverlay">
-  <div class="popup">
+  <div class="popup" id="endPopup">
     <div class="panel-title" style="position:static;">All objects found</div>
     <h2>Well done!</h2>
     <div class="end-score" id="finalScore">0/18</div>
+    <img class="reward-img" src="beach.jpg" alt="A quiet beach with a striped umbrella, a towel and a straw bag">
     <div class="end-note" id="endNote">You described every corner of the room correctly&nbsp;— that's how a native speaker sets the scene.</div>
     <button class="btn-start" id="restartBtn">Play again</button>
   </div>
@@ -818,7 +831,8 @@ function showEndScreen(){
   const pct = score / TOTAL_SENTENCES;
   let note;
   if(pct === 1){
-    note = "You described every corner of the room correctly — that's how a native speaker sets the scene.";
+    note = "All the objects are found, and every answer is correct! The room is perfectly described — so we can go to the beach now.";
+    document.getElementById('endPopup').classList.add('perfect');
   } else if(pct >= 0.75){
     note = "So close! You described almost every object correctly. A little more practice with prepositions of place and you'll get a perfect score.";
   } else if(pct >= 0.5){
